@@ -1,0 +1,37 @@
+name: Build Windows EXE
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install pyserial pywebview pyinstaller
+
+      - name: Build BoardTwin.exe
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name "BoardTwin" --add-data "ui;ui" main.py
+
+      - name: Package release folder
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path release | Out-Null
+          Copy-Item dist/BoardTwin.exe release/
+          Copy-Item -Recurse user_data release/user_data
+
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BoardTwin-Windows
+          path: release/
