@@ -1,0 +1,121 @@
+{
+  "id": "io_board_v1_5",
+  "name": "IO Board V1.5 (TEST_4)",
+  "description": "PT100 (X3) & KTY81-110 (X4) live diagnostic & schematic fault finder",
+  "serial": {
+    "default_port": "COM7",
+    "baud": 2400,
+    "timeout_s": 1.5,
+    "poll_interval_s": 2.2,
+    "init_frames": [
+      "8D 01 00 00 00 0E",
+      "8D 02 00 00 00 0F"
+    ]
+  },
+  "tolerance_c": 4.0,
+  "open_adc": 8063,
+  "banks": [
+    {
+      "id": "pt100",
+      "title": "PT100 Channels — Connector X3 (Bank 81 09 01)",
+      "poll_cmd": "8D 02 01 00 00 10 8D 01 00 01 00 0F 81 09 01 00 00 0B",
+      "expected_len": 20,
+      "header_hex": "01 09 09",
+      "offset_bytes": 3,
+      "endianness": "big",
+      "unit": "°C",
+      "targets": [-19.0, 55.0, 131.0],
+      "calibration": {
+        "type": "linear_anchor",
+        "anchor_y": -19.86,
+        "anchor_adc": 857,
+        "slope": 0.0251
+      },
+      "demo_values": [857, 8063, 8063, 8063, 8063],
+      "channels": [
+        {
+          "ch": "PT100_1",
+          "pin": "X3-1B / 1A",
+          "opamp": "N4-B (LT1014DSW)",
+          "adc": "AD1 CH6 (pin 7)",
+          "probe": "R10(1k8), R17(12k), R19(560R), R142/R13(18k), R143(470k), R144(4k7), V94/V99(LL46)"
+        },
+        {
+          "ch": "PT100_2",
+          "pin": "X3-2B / 2A",
+          "opamp": "N3-D (LT1014DSW)",
+          "adc": "AD1 CH5 (pin 6)",
+          "probe": "R161(1k8), R165(12k), R169(560R), R149/R156(18k), R150(470k), R162(4k7), V90/V89(LL46)"
+        },
+        {
+          "ch": "PT100_3",
+          "pin": "X3-3B / 3A",
+          "opamp": "N3-A (LT1014DSW)",
+          "adc": "AD1 CH4 (pin 5)",
+          "probe": "R11(1k8), R8(12k), R4(560R), R3/R20(18k), R18(470k), R14(4k7), V8/V9(LL46)"
+        },
+        {
+          "ch": "PT100_4",
+          "pin": "X3-4B / 4A",
+          "opamp": "N3-C (LT1014DSW)",
+          "adc": "AD1 CH3 (pin 4)",
+          "probe": "R164(1k8), R166(12k), R168(560R), R152/R159(18k), R151(470k), R163(4k7), V91/V92(LL46)"
+        },
+        {
+          "ch": "PT100_5",
+          "pin": "X3-5B / 5A",
+          "opamp": "N3-B (LT1014DSW)",
+          "adc": "AD1 CH2 (pin 3)",
+          "probe": "R12(1k8), R9(12k), R5(560R), R6/R23(18k), R15(4k7), V11/V10(LL46)"
+        }
+      ]
+    },
+    {
+      "id": "kty81",
+      "title": "KTY81-110 Channels — Connector X4 (Bank 81 09 02)",
+      "poll_cmd": "8D 02 20 00 00 2F 8D 01 00 20 00 2E 81 09 02 00 00 0C",
+      "expected_len": 20,
+      "header_hex": "01 09 09",
+      "offset_bytes": 3,
+      "endianness": "big",
+      "unit": "°C",
+      "targets": [-21.0, 51.0, 112.0],
+      "calibration": {
+        "type": "linear",
+        "offset": -22.25,
+        "slope": 0.01802
+      },
+      "demo_values": [83, 8063, 8063, 8063],
+      "channels": [
+        {
+          "ch": "TEMP1",
+          "pin": "X4-1B / 1A",
+          "opamp": "N2-D (LT1014DSW)",
+          "adc": "AD2 CH2 (pin 3)",
+          "probe": "R167(18k), R206(20k), R207(2k49), R204(4k7), SM6T18A"
+        },
+        {
+          "ch": "TEMP2",
+          "pin": "X4-2B / 2A",
+          "opamp": "N2-A (LT1014DSW)",
+          "adc": "AD2 CH1 (pin 2)",
+          "probe": "R35(20k), R24(4k7), R30, SM6T18A"
+        },
+        {
+          "ch": "TEMP3",
+          "pin": "X4-3B / 3A",
+          "opamp": "N2-C (LT1014DSW)",
+          "adc": "AD2 CH0 (pin 1)",
+          "probe": "R209(20k), R218(18k), R208, R203(4k7), V16(SM6T18A)"
+        },
+        {
+          "ch": "TEMP4",
+          "pin": "X4-4B / 4A",
+          "opamp": "N2-B (LT1014DSW)",
+          "adc": "AD1 CH7 (pin 8)",
+          "probe": "R38(20k), R31, R25(4k7), SM6T18A"
+        }
+      ]
+    }
+  ]
+}

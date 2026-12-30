@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BoardTwin Desktop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>BoardTwin Desktop</h1>
+      <div class="sub" id="board-desc">Multi-Board Hardware Diagnostic &amp; Schematic Fault Finder</div>
+    </div>
+    <div class="controls">
+      <span id="conn-badge" class="badge">DEMO MODE</span>
+      <span id="time-badge" class="badge">--:--:--</span>
+      <button id="mode-btn" onclick="toggleMode()">Switch to Live</button>
+      <button class="primary" onclick="exportReport()">Export CSV Report</button>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <label class="field">
+      Board Profile
+      <select id="board-select" onchange="changeBoard()"></select>
+    </label>
+    <label class="field">
+      COM Port
+      <select id="port-select" onchange="changePort()"></select>
+    </label>
+    <button onclick="refreshPorts()">↻ Ports</button>
+    <label class="field">
+      Serial #
+      <input type="text" id="serial-input" placeholder="e.g. SN-2026-001">
+    </label>
+    <label class="field">
+      Operator
+      <input type="text" id="operator-input" placeholder="Your name">
+    </label>
+  </div>
+
+  <div id="err-banner" class="err-banner"></div>
+
+  <div id="banks-container"></div>
+
+  <div class="panel">
+    <h3>Schematic Probe Hint</h3>
+    <div id="probe-content" class="probe-row">
+      Click any channel card above to inspect its op-amp stage, ADC pin, and components to probe.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Raw TX / RX Hex Console</h3>
+    <div id="hex-log" class="hex-log">Waiting for serial traffic...</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
